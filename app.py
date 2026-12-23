@@ -1,16 +1,23 @@
 """
 Algorithm Playground - Complete Backend Server
-Flask application serving 70+ DSA algorithm visualizations
+Flask application serving 100+ DSA algorithm visualizations
 Author: CSE Student | Version: 2.0.0 | Port: 2344
 """
 
 import os
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 from flask import Flask, render_template, jsonify, request
 from flask_cors import CORS
+from jinja2 import TemplateNotFound
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:  # python-dotenv is optional
+    pass
 
 # ==================== CONFIGURATION ====================
 class Config:
@@ -975,6 +982,12 @@ def index():
     """Serve the main SPA"""
     try:
         return render_template('index.html')
+    except TemplateNotFound:
+        logger.error("templates/index.html is missing; the visualizer UI cannot be served")
+        return jsonify({
+            'error': 'Frontend not found',
+            'detail': 'Add the single-page UI at templates/index.html. The JSON API under /api still works.'
+        }), 503
     except Exception as e:
         logger.error(f"Error serving index: {str(e)}")
         return jsonify({'error': 'Failed to load application'}), 500
@@ -984,7 +997,7 @@ def health_check():
     """Health check endpoint for monitoring"""
     return jsonify({
         'status': 'healthy',
-        'timestamp': datetime.utcnow().isoformat(),
+        'timestamp': datetime.now(timezone.utc).isoformat(),
         'version': '2.0.0',
         'port': 2344
     })
@@ -995,9 +1008,9 @@ def app_info():
     return jsonify({
         'name': 'Algorithm Playground',
         'version': '2.0.0',
-        'description': 'Interactive visualization of 70+ DSA algorithms',
-        'algorithms_total': 78,
-        'categories': 11,
+        'description': 'Interactive visualization of 100+ DSA algorithms',
+        'algorithms_total': sum(len(v) for v in ALGORITHMS_DATABASE.values()),
+        'categories': len(ALGORITHMS_DATABASE),
         'port': 2344,
         'backend': 'Flask',
         'frontend': 'Vanilla HTML/CSS/JavaScript'
@@ -1103,9 +1116,13 @@ if __name__ == '__main__':
     # Get port from environment or use default
     port = int(os.getenv('PORT', 2344))
     
+    # Bind to localhost by default: the Werkzeug debugger must never be
+    # reachable from the network. Set HOST=0.0.0.0 only when you need to.
+    host = os.getenv('HOST', '127.0.0.1')
+
     # Run development server
     app.run(
-        host='0.0.0.0',
+        host=host,
         port=port,
         debug=app.config['DEBUG'],
         use_reloader=True

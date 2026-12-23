@@ -1,346 +1,143 @@
-# 🎯 Algorithm Playground
+# Algorithm Playground
 
-Interactive web application to **visualize and understand algorithms in real-time**.  
-Built with **Flask (Python)** and **HTML/CSS/JavaScript (Canvas API)**, this project focuses on helping a **single learner** deeply learn Data Structures and Algorithms through animation, stats, and experiments.
+**An interactive web app for watching data structures and algorithms run step by step.**
 
----
+Algorithm Playground pairs a small Flask backend with a single-page Canvas UI. The backend serves a catalogue of **102 algorithms across 13 categories**, each with its time and space complexity, a short description and a difficulty level; the UI animates them so you can see comparisons, swaps and visited nodes as they happen.
 
-## ✨ Current Features (v1.0.0)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.3-000000?logo=flask&logoColor=white)
+![JavaScript](https://img.shields.io/badge/UI-HTML%20Canvas%20%2B%20JS-F7DF1E?logo=javascript&logoColor=black)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-### 🔄 Sorting Visualizer
+> **Status:** the JSON API and algorithm catalogue are in this repo. The visualizer page (`templates/index.html`) still has to be added; until then `/` returns a clear 503 message and everything under `/api` works.
 
-Visualizes how classic sorting algorithms work step by step on a bar chart.
-
-- **Implemented Algorithms**
-  - Bubble Sort
-  - Selection Sort
-  - Insertion Sort
-  - Merge Sort
-  - Quick Sort
-
-- **Features**
-  - Adjustable array size (10–200 elements)
-  - Speed control (0.1x – 3x)
-  - Random array generation
-  - Real-time drawing using HTML5 Canvas
-  - Color-coded states:
-    - Blue: default
-    - Red: comparing
-    - Green: sorted
-    - Yellow: special/pivot
-  - Live statistics:
-    - Comparisons
-    - Swaps
-    - Time taken (ms)
-    - Status messages (Ready / Sorting / Sorted)
+<!-- TODO: add a screenshot or GIF of the sorting and pathfinding visualizers here once templates/index.html is committed. -->
 
 ---
 
-### 🗺️ Pathfinding Visualizer
+## Features
 
-Visualizes graph traversal and shortest path algorithms on a grid.
+**Sorting visualizer**
+- Bubble, Selection, Insertion, Merge and Quick sort (plus Heap, Shell, Counting and more in the catalogue)
+- Array size from 10 to 200 bars and speed from 0.1x to 3x
+- Colour-coded states (comparing, pivot, sorted) and live counts of comparisons, swaps and elapsed time
 
-- **Implemented Algorithms**
-  - Breadth-First Search (BFS)
-  - Depth-First Search (DFS)
-  - Dijkstra’s Algorithm
+**Pathfinding visualizer**
+- BFS, DFS and Dijkstra on a 20x20 grid
+- Click to draw walls and place the start and end cells
+- Live counts of visited nodes, path length and time
 
-- **Grid & Interaction**
-  - 20×20 grid (Canvas based)
-  - Left-click to toggle walls
-  - “Set Start” → click grid to choose start node (green)
-  - “Set End” → click grid to choose end node (red)
-  - “Clear Walls” to reset only walls
-  - “Reset All” to reset everything
+**Algorithm catalogue (`/api/algorithms`)**
 
-- **Visualization**
-  - Black: walls
-  - Light blue: explored nodes
-  - Yellow: final path
-  - Green: start
-  - Red: end
-
-- **Statistics**
-  - Nodes visited
-  - Path length (number of steps)
-  - Time taken (ms)
-  - Status messages (Ready / Searching / Path Found / No Path)
-
----
-
-### 🧱 Tech Stack
-
-- **Backend**
-  - Python 3.9+
-  - Flask
-  - Flask-CORS
-  - Gunicorn (for deployment)
-
-- **Frontend**
-  - HTML5
-  - CSS3 (responsive design, gradients, cards, dark navbar)
-  - Vanilla JavaScript
-  - Canvas API (sorting bars, grid rendering)
-
-- **Deployment**
-  - Local: `python app.py`
-  - Cloud: Ready for Render.com or Railway.app
+| Category | Algorithms | Examples |
+| :--- | ---: | :--- |
+| Sorting | 10 | Bubble Sort, Selection Sort, Insertion Sort |
+| Searching | 7 | Linear Search, Binary Search, Jump Search |
+| Pathfinding | 10 | Breadth-First Search, Depth-First Search, Dijkstra's Algorithm |
+| Trees | 12 | Inorder, Preorder and Postorder Traversal |
+| Dynamic programming | 10 | Fibonacci, 0/1 Knapsack, Unbounded Knapsack |
+| String | 8 | Naive String Matching, KMP, Boyer-Moore |
+| Greedy | 8 | Activity Selection, Huffman Coding, Interval Scheduling |
+| Math | 8 | GCD & LCM, Sieve of Eratosthenes, Prime Factorization |
+| Graphs | 8 | Topological Sort (Kahn's), Kosaraju's SCC, Tarjan's SCC |
+| Bit manipulation | 8 | Bit Counting, Power of 2 Check, Gray Code |
+| Hashing | 5 | Hash Function, Linear Probing, Quadratic Probing |
+| Geometry | 4 | Convex Hull (Graham Scan), Line Intersection, Point in Polygon |
+| Backtracking | 4 | N-Queens, Sudoku Solver, Permutations |
 
 ---
 
-## 📦 Project Structure
-algorithm-playground/
-├── app.py # Flask backend (serves index.html)
-├── config.py # Configuration (dev/prod)
-├── requirements.txt # Python dependencies
-├── Procfile # For Gunicorn / cloud deploy
-├── runtime.txt # Python version for deploy
-├── .env.example # Environment variables template
-├── .gitignore # Git ignore rules
-├── LICENSE # MIT License
-│
-├── templates/
-│ └── index.html # Single-page app (home + sorting + pathfinding)
-│
-├── static/ # (Will be used when JS/CSS split into files)
-│ ├── css/
-│ └── js/
-│
-├── README.md # This file
-├── CONTRIBUTING.md # Contribution guidelines
-└── DEPLOYMENT.md # Deployment instructions
+## Tech stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Backend | Python 3.11, Flask, Flask-CORS |
+| Frontend | HTML5, CSS3, vanilla JavaScript, Canvas API |
+| Deployment | Gunicorn (`Procfile`), works on Render or Railway |
+| Tests | pytest |
 
 ---
 
-## 🚀 Getting Started
+## Getting started
 
-### 1. Prerequisites
+Requirements: Python 3.9 or newer and a modern browser.
 
-- Python 3.9+
-- pip
-- Git (optional but recommended)
-- A modern browser (Chrome / Firefox / Edge / Safari)
+```bash
+git clone https://github.com/Ishtiyaq-sys/Algorithm-playground.git
+cd Algorithm-playground
 
-### 2. Installation
-Clone the repository
-git clone https://github.com/YOUR-USERNAME/algorithm-playground.git
-cd algorithm-playground
-
-(Optional) Create a virtual environment
 python -m venv venv
-
-Windows: venv\Scripts\activate
-Linux/macOS:
-source venv/bin/activate
-
-Install dependencies
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
-Run the app
+cp .env.example .env            # optional
 python app.py
+```
 
-Visit in browser
-http://localhost:5000
+Open <http://127.0.0.1:2344>. The port comes from `PORT` (default `2344`) and the server binds to `127.0.0.1` unless you set `HOST`.
 
----
+### Run the tests
 
-## 🖥️ Usage
+```bash
+pip install pytest
+python -m pytest -q
+```
 
-### Sorting Visualizer
+### Deploy
 
-1. Go to **Sorting** page.
-2. Move **Array Size** slider to choose number of bars.
-3. Move **Speed** slider to control animation speed.
-4. Choose algorithm from **Algorithm** dropdown.
-5. Click **Generate New Array** to create random array.
-6. Click **Start Sorting** to watch the algorithm.
-7. Observe:
-   - Bar movements and colors
-   - Comparisons, swaps, and total time updating live
-   - Final state where all bars become green (sorted)
+The `Procfile` starts Gunicorn on the port the platform provides:
 
-### Pathfinding Visualizer
+```
+web: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 60
+```
 
-1. Go to **Pathfinding** page.
-2. Click **Set Start** and then click a grid cell.
-3. Click **Set End** and click another grid cell.
-4. Draw walls by clicking on grid cells.
-5. Select an algorithm from **Algorithm** dropdown (BFS / DFS / Dijkstra).
-6. Click **Find Path** to start visualization.
-7. Watch:
-   - Explored nodes turn light blue
-   - Final path becomes yellow
-   - Stats update: visited nodes, path length, time
+Set `FLASK_ENV=production` on the server so debug mode stays off.
 
 ---
 
-## 🧠 Learning Goals
+## API
 
-This project helps you:
+| Endpoint | Returns |
+| :--- | :--- |
+| `GET /health` | Service status and timestamp |
+| `GET /api/info` | App metadata, including algorithm and category counts |
+| `GET /api/algorithms` | The full catalogue, grouped by category |
+| `GET /api/algorithms/<category>` | All algorithms in one category |
+| `GET /api/algorithms/<category>/<algorithm>` | One algorithm, for example `/api/algorithms/sorting/quick` |
+| `GET /api/statistics` | Counts per category |
 
-- Understand **how algorithms actually behave** step-by-step.
-- Connect **Big‑O complexity** with:
-  - Number of comparisons/swaps
-  - Nodes visited
-  - Real time taken
-- Practice **full‑stack development**:
-  - Flask routing and templating
-  - Canvas-based front-end animations
-  - Deployment to cloud platforms
-
----
-
-## 🔮 Roadmap – Future Features & Enhancements
-
-This section describes **planned upgrades**. They are not yet implemented but are part of the long-term vision.
-
-### TIER 1 – Quick Wins (UI/UX & Learning)  
-
-**UI / UX Improvements**
-- Dark Mode toggle (light/dark themes)
-- Color theme customization (user-chosen palette)
-- Fullscreen canvas mode for maximum viewing area
-- Even better responsive mobile layout
-- FPS indicator and animation smoothness limiter
-- Grid size adjustment for pathfinding (e.g., 10×10, 30×30)
-- Option to show numerical values on top of bars
-- Sidebar menu with collapsible sections for controls
-- Richer home page with introduction & quick guide
-
-**Statistics & Tracking (single-user, local)**
-- Count of **total algorithm runs** (local history)
-- Mark **favorite algorithms** for quick access
-- Track **personal best times** per algorithm
-- Visual **complexity comparison chart** (e.g., n vs time)
-- Export stats as **CSV/JSON** (download)
-- Show **estimated memory usage**
-- Show **step counter / iteration count**
-- Sorting **progress bar**
-
-**Algorithm Explanations**
-- Pseudocode display for each algorithm
-- Complexity calculator (estimate operations for given n)
-- Real-world examples / typical use-cases
-- “Did you know?” tips per algorithm
-- “Related algorithms” suggestions
-- Visual **space-complexity** indication
-- Best / worst / average case explanations and sample inputs
+There are also two Flask CLI commands: `flask list-algorithms` and `flask count-algorithms`.
 
 ---
 
-### TIER 2 – Medium Features (Interaction & More Algorithms)
+## Project structure
 
-**Interactive Features**
-- Custom input: type or paste your own array
-- Algorithm comparison mode (run 2–3 algorithms side by side)
-- Pause / resume and step-by-step execution mode
-- Reverse animation (replay sorting backwards)
-- More granular speed control
-- Element highlight: click a value to track it through the sort
-- Sound effects on comparisons/swaps
-- Heatmap view: color intensity = activity level
-- Grid overlay and interactive legend for pathfinding
-
-**Additional Sorting & Searching Algorithms**
-- Heap Sort
-- Shell Sort
-- Counting Sort
-- Radix Sort
-- Bucket Sort
-- Cocktail Sort
-- Comb Sort
-- Linear Search visualization
-- Binary Search visualization
-- Insertion Sort variants
-
-**Data Visualization**
-- Tree visualization for tree algorithms
-- Graph/network view for graph algorithms
-- Matrix heatmap for 2D DP / matrix problems
-- Animated transitions for smoother movements
-- Trail effects and minimap for large visualizations
-- Zoom and pan support for complex boards
+```
+Algorithm-playground/
+├── app.py            Flask app: routes, algorithm catalogue, CLI commands
+├── templates/        single-page visualizer UI (index.html, to be added)
+├── tests/            pytest smoke tests for the API
+├── requirements.txt
+├── Procfile          Gunicorn entry point for deployment
+├── runtime.txt       Python version for the host
+├── .env.example
+└── LICENSE
+```
 
 ---
 
-### TIER 3 – Advanced Learning Features
+## Roadmap
 
-**Educational Tools**
-- Interactive tutorial mode (guided steps per algorithm)
-- Quiz system (multiple-choice & practical challenges)
-- Challenge mode (e.g., “sort under X comparisons”)
-- Downloadable PDF cheat-sheets
-- Video links / embedded tutorials per algorithm
-- Interactive coding exercises (pseudo-code to complete)
-- Algorithm complexity game (“guess the Big‑O”)
+- Pause, resume and step-through controls
+- Custom input arrays and side-by-side comparison of two algorithms
+- Pseudocode panel that highlights the current line
+- Visualizers for trees, graphs and DP tables, using the catalogue above
+- Dark mode and keyboard controls
 
-**Advanced Functionality**
-- Algorithm benchmarking panel (run many sizes & plot results)
-- Performance profiling (detailed metrics)
-- Automatic worst/best case input generator
-- Random seed control for reproducible runs
-- Batch testing mode (run multiple algorithms over many inputs)
-- Algorithm variants & hybrid strategies (Timsort, Introsort, etc.)
+## License
 
----
+[MIT](./LICENSE)
 
-### TIER 4 – Platform Features (Optional / Long‑Term)
+## Author
 
-These are **optional** and may be added later if the project becomes multi-user:
-
-- Multi-language (i18n) support
-- Accessibility (A11y) improvements (keyboard nav, ARIA, contrast)
-- Offline / PWA support
-- User accounts and saved progress
-- Analytics dashboard (for usage insights)
-- API endpoints for external use
-
-For now, the project is designed as a **single-user learning tool**, with most data stored locally (no login required).
-
----
-
-## 🧪 Development & Contribution
-
-### Run in Development Mode
-Activate venv if you use one
-source venv/bin/activate # or venv\Scripts\activate on Windows
-
-Run Flask directly
-python app.py
-
-Default URL: `http://localhost:5000`
-
-### Contributions
-
-Contributions are welcome! Please see `CONTRIBUTING.md` for guidelines.
-
-General rules:
-
-- Keep code simple and readable.
-- Add comments explaining non-trivial parts of algorithms.
-- Keep UI consistent with existing design.
-- Test new features thoroughly before opening a pull request.
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**.  
-You are free to use, modify, and distribute it, personally or commercially, as long as the license text is included.
-
-See the `LICENSE` file for details.
-
----
-
-## 👤 Author
-
-**Your Name**  
-- GitHub: https://github.com/YOUR-USERNAME  
-- LinkedIn: (optional)  
-- Email: (optional)
-
----
-
-If this project helped you learn algorithms, consider starring the repo ⭐ and sharing it with friends or classmates.
-
-**Happy coding and happy visualizing!** 🚀
+**Ishtiyaq Ansari** · [GitHub](https://github.com/Ishtiyaq-sys)
